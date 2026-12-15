@@ -1,0 +1,35 @@
+# Save the output of this file and use kubectl create -f to import
+# it into Kubernetes.
+#
+# Created with podman-5.8.6
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    io.kubernetes.cri-o.SandboxID/health: 33785b29ec139171e425c94d258acd5670d2f6208d6ca3ccce28a9efac64e533
+    io.kubernetes.cri-o.SandboxID/proxy: 33785b29ec139171e425c94d258acd5670d2f6208d6ca3ccce28a9efac64e533
+  creationTimestamp: "2026-12-15T11:58:07Z"
+  labels:
+    app: homelab
+  name: homelab
+spec:
+  containers:
+  - image: localhost/homelab-health:0.2
+    name: health
+    ports:
+    - containerPort: 80
+      hostPort: 8080
+    securityContext: {}
+    volumeMounts:
+    - mountPath: /data
+      name: health-data-pvc
+  - args:
+    - nginx
+    - -g
+    - daemon off;
+    image: localhost/homelab-proxy:0.1
+    name: proxy
+  volumes:
+  - name: health-data-pvc
+    persistentVolumeClaim:
+      claimName: health-data
