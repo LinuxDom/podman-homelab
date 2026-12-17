@@ -4,7 +4,7 @@ Requires=health.service
 After=health.service
 
 [Container]
-Image=localhost/homelab-proxy:0.1
+Image=localhost/homelab-proxy:0.2
 ContainerName=proxy
 Pod=homelab.pod
 

@@ -44,7 +44,7 @@ Requires [Podman](https://podman.io/). On macOS or Windows, start the Podman VM 
 ```bash
 # Build both images
 podman build -t homelab-health:0.2 .
-podman build -t homelab-proxy:0.1 nginx/
+podman build -t homelab-proxy:0.2 nginx/
 
 # Create the volume and the pod (publishing port 8080 to nginx)
 podman volume create health-data
@@ -54,7 +54,7 @@ podman pod create --name homelab -p 8080:80
 podman run -d --pod homelab --name health \
   -v health-data:/data localhost/homelab-health:0.2
 podman run -d --pod homelab --name proxy \
-  localhost/homelab-proxy:0.1
+  localhost/homelab-proxy:0.2
 ```
 
 Test it:
