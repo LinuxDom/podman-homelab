@@ -1,0 +1,3 @@
+[Pod]
+PodName=homelab
+PublishPort=8080:80

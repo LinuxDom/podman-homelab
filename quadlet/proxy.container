@@ -1,0 +1,15 @@
+[Unit]
+Description=Homelab nginx reverse proxy
+Requires=health.service
+After=health.service
+
+[Container]
+Image=localhost/homelab-proxy:0.1
+ContainerName=proxy
+Pod=homelab.pod
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

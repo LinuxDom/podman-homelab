@@ -1,0 +1,14 @@
+[Unit]
+Description=Homelab health-check API
+
+[Container]
+Image=localhost/homelab-health:0.2
+ContainerName=health
+Pod=homelab.pod
+Volume=health-data.volume:/data
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
