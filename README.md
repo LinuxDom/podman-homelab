@@ -89,6 +89,22 @@ podman volume rm health-data   # optional, deletes the saved data
 - Binding to `0.0.0.0` inside a container is required for published ports to work.
 - On a Mac, Podman runs inside a Linux VM, which uses battery whenever it's running.
 
+## Running it as a service (Quadlet)
+
+On Oracle Linux, the same setup runs as rootless systemd services using [Quadlet](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html). The unit files are in `quadlet/`. Copy them to `~/.config/containers/systemd/`, enable lingering for your user, and reload:
+
+```bash
+sudo loginctl enable-linger $USER
+mkdir -p ~/.config/containers/systemd
+cp quadlet/* ~/.config/containers/systemd/
+systemctl --user daemon-reload
+systemctl --user start proxy.service
+```
+
+The services restart automatically if a container dies and start at boot.
+
+One gotcha I hit: the proxy originally used `Requires=health.service`. Killing the API container then stopped the proxy too. Quadlet creates pods with `--exit-policy=stop`, so the empty pod shut itself down and nothing came back. Switching to `Wants=` fixed it.
+
 ## Known limitations
 
 This is a learning project. The API uses Python's single-threaded `HTTPServer` and doesn't lock its log file, which is fine for a demo but not for production. A real deployment would use a proper server like gunicorn.
@@ -99,6 +115,6 @@ This is a learning project. The API uses Python's single-threaded `HTTPServer` a
 - [x] Persistent volumes and networking
 - [x] nginx reverse proxy running as a pod
 - [x] Export pod to Kubernetes YAML
-- [ ] Run as systemd services with Quadlet on Oracle Linux
+- [x] Run as systemd services with Quadlet on Oracle Linux
 - [ ] Deploy to the OCI nodes with an Ansible role
 - [ ] Multi-arch image builds (x86 and ARM)
