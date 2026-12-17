@@ -1,6 +1,6 @@
 [Unit]
 Description=Homelab nginx reverse proxy
-Requires=health.service
+Wants=health.service
 After=health.service
 
 [Container]
